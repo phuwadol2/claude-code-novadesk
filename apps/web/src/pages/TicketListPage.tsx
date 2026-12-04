@@ -48,34 +48,34 @@ export const TicketListPage = () => {
           <table className="w-full border-collapse text-left">
             <thead className="border-b border-line text-sm text-ink-2">
               <tr>
-                <th className="px-4 py-3 font-normal">Ticket</th>
-                <th className="px-4 py-3 font-normal">เรื่องและลูกค้า</th>
-                <th className="px-4 py-3 font-normal">สัญญา</th>
-                <th className="px-4 py-3 font-normal">ระดับ</th>
-                <th className="px-4 py-3 font-normal">สถานะ</th>
-                <th className="px-4 py-3 font-normal">ช่าง</th>
-                <th className="px-4 py-3 font-normal">SLA ขั้นถัดไป</th>
+                <th className="w-[84px] px-3 py-2 font-medium">Ticket</th>
+                <th className="px-3 py-2 font-medium">เรื่องและลูกค้า</th>
+                <th className="w-[86px] px-3 py-2 font-medium">สัญญา</th>
+                <th className="w-[76px] px-3 py-2 font-medium">ระดับ</th>
+                <th className="w-[150px] px-3 py-2 font-medium">สถานะ</th>
+                <th className="w-[150px] px-3 py-2 font-medium">ช่าง</th>
+                <th className="w-[226px] px-3 py-2 font-medium">SLA ขั้นถัดไป</th>
               </tr>
             </thead>
             <tbody>
               {state.items.map((ticket) => (
                 <tr key={ticket.id} className="border-b border-line last:border-b-0">
-                  <td className="px-4 py-3 whitespace-nowrap text-ink-2">{ticket.code}</td>
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-3 whitespace-nowrap text-ink-2">{ticket.code}</td>
+                  <td className="px-3 py-3">
                     <div>{ticket.title}</div>
                     <div className="text-sm text-ink-2">{ticket.customer.name}</div>
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-3">
                     <TierBadge tier={ticket.contract.tier} label={ticket.contract.tierLabel} />
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-3">
                     <PriorityBars level={ticket.priority} />
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-3">
                     <StatusLabel status={ticket.status} label={ticket.statusLabel} />
                   </td>
-                  <td className="px-4 py-3 whitespace-nowrap">{ticket.engineer?.name ?? '-'}</td>
-                  <td className="px-4 py-3 text-sm whitespace-nowrap">
+                  <td className="px-3 py-3 whitespace-nowrap">{ticket.engineer?.name ?? '-'}</td>
+                  <td className="px-3 py-3 text-sm whitespace-nowrap">
                     <div>{ticket.sla.label}</div>
                     <div className="text-ink-2">{ticket.sla.target}</div>
                   </td>
