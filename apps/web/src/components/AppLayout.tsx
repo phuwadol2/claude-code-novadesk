@@ -33,7 +33,7 @@ export const AppLayout = () => (
         </ul>
       </nav>
     </aside>
-    <main className="min-w-0 px-8 py-7">
+    <main className="flex min-w-0 flex-col">
       <Outlet />
     </main>
   </div>
